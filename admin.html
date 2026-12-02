@@ -4,15 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>لوحة إدارة المتجر | Sweets Shop</title>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary-color: #5c3d2e;
-            --accent-color: #e88a7a;
-            --bg-color: #fdfaf6;
+            --bg-body: #faf7f2;
             --card-bg: #ffffff;
+            --primary-dark: #2a1b12;
+            --gold-accent: #c5a059;
+            --rose-accent: #e88a7a;
+            --text-dark: #1f140e;
+            --text-muted: #8c786a;
             --danger-color: #c93b3b;
             --success-color: #1f7a3f;
+            --shadow-soft: 0 10px 30px rgba(42, 27, 18, 0.06);
         }
 
         * {
@@ -20,36 +25,59 @@
             margin: 0;
             padding: 0;
             font-family: 'Tajawal', sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            background-color: var(--bg-color);
-            color: #2c1d11;
-            padding: 20px 5%;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 24px 5% 48px;
             min-height: 100vh;
         }
 
         .container {
-            max-width: 900px;
+            max-width: 980px;
             margin: 0 auto;
         }
 
         .top-bar {
+            background: linear-gradient(135deg, #2a1b12 0%, #432b1e 100%);
+            color: #fff;
+            padding: 18px 22px;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(42, 27, 18, 0.14);
+            margin-bottom: 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 12px;
-            background: var(--card-bg);
-            padding: 16px 20px;
-            border-radius: 12px;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-            margin-bottom: 22px;
+            gap: 14px;
         }
 
-        .top-bar h1 {
-            font-size: 1.35rem;
-            color: var(--primary-color);
+        .brand-admin {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-admin i {
+            font-size: 1.5rem;
+            color: var(--gold-accent);
+        }
+
+        .brand-admin h1 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .brand-admin span {
+            font-size: 0.72rem;
+            color: var(--gold-accent);
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            display: block;
         }
 
         .top-actions {
@@ -61,16 +89,16 @@
 
         .btn {
             border: none;
-            padding: 9px 15px;
-            border-radius: 8px;
+            padding: 9px 16px;
+            border-radius: 12px;
             font-size: 0.9rem;
-            font-weight: bold;
+            font-weight: 700;
             cursor: pointer;
             text-decoration: none;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            transition: 0.2s;
+            gap: 7px;
+            transition: all 0.2s ease;
         }
 
         .btn:disabled {
@@ -78,79 +106,108 @@
             cursor: not-allowed;
         }
 
-        .btn-primary {
-            background: var(--accent-color);
+        .btn-gold {
+            background: var(--gold-accent);
             color: #fff;
         }
 
-        .btn-secondary {
-            background: #efe6dc;
-            color: var(--primary-color);
+        .btn-gold:hover {
+            background: #b08b45;
+        }
+
+        .btn-dark {
+            background: var(--primary-dark);
+            color: #fff;
+        }
+
+        .btn-dark:hover {
+            background: var(--rose-accent);
+        }
+
+        .btn-light {
+            background: #f4ece1;
+            color: var(--primary-dark);
+        }
+
+        .btn-light:hover {
+            background: #e9dccb;
         }
 
         .btn-danger {
             background: var(--danger-color);
             color: #fff;
-            padding: 7px 12px;
+            padding: 8px 13px;
             font-size: 0.85rem;
         }
 
         .card {
             background: var(--card-bg);
-            padding: 24px 20px;
-            border-radius: 14px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+            padding: 24px 22px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid #f2e9e1;
             margin-bottom: 24px;
         }
 
         .login-card {
-            max-width: 420px;
-            margin: 40px auto;
-            border-top: 5px solid var(--primary-color);
+            max-width: 430px;
+            margin: 36px auto;
+            border-top: 5px solid var(--gold-accent);
         }
 
         .card h2 {
             font-size: 1.2rem;
-            color: var(--primary-color);
+            font-weight: 800;
+            color: var(--primary-dark);
             margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card h2 i {
+            color: var(--gold-accent);
         }
 
         .form-group {
-            margin-bottom: 14px;
+            margin-bottom: 15px;
         }
 
         label {
             display: block;
             margin-bottom: 6px;
-            font-weight: 600;
-            font-size: 0.92rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--primary-dark);
         }
 
         input, select, textarea {
             width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            font-size: 0.95rem;
+            padding: 11px 13px;
+            border: 1px solid #e2d5c7;
+            border-radius: 10px;
+            font-size: 0.94rem;
             outline: none;
             background: #fff;
+            color: var(--text-dark);
         }
 
         input:focus, select:focus, textarea:focus {
-            border-color: var(--accent-color);
+            border-color: var(--gold-accent);
         }
 
         .grid-2 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 14px;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 15px;
         }
 
         .msg {
-            padding: 10px 12px;
-            border-radius: 8px;
-            margin-bottom: 14px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            margin-bottom: 16px;
             font-size: 0.9rem;
+            font-weight: 600;
             display: none;
             line-height: 1.5;
         }
@@ -169,38 +226,41 @@
 
         .products-list {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 16px;
+            grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+            gap: 20px;
         }
 
         .product-item {
-            border: 1px solid #eee;
-            border-radius: 12px;
-            padding: 12px;
+            border: 1px solid #f2e9e1;
+            border-radius: 16px;
+            padding: 14px;
             background: #fffdfb;
+            box-shadow: 0 6px 18px rgba(42, 27, 18, 0.04);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 10px;
+            gap: 12px;
         }
 
         .product-item img {
             width: 100%;
-            height: 150px;
+            height: 165px;
             object-fit: cover;
-            border-radius: 8px;
-            background: #f3ece4;
+            border-radius: 12px;
+            background: #f4ece3;
         }
 
         .product-meta {
-            font-size: 0.82rem;
-            color: #7a6858;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--gold-accent);
+            margin-top: 8px;
         }
 
         .product-price {
-            font-weight: bold;
-            color: var(--accent-color);
-            font-size: 1rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            font-size: 1.05rem;
         }
 
         .hidden {
@@ -212,7 +272,7 @@
     <div class="container">
         <!-- شاشة تسجيل الدخول -->
         <div class="card login-card" id="loginSection">
-            <h2>🔐 تسجيل دخول الإدارة</h2>
+            <h2><i class="fa-solid fa-lock"></i> تسجيل دخول الإدارة</h2>
             <div class="msg msg-error" id="loginError"></div>
             <form id="loginForm">
                 <div class="form-group">
@@ -223,23 +283,29 @@
                     <label for="loginPassword">كلمة المرور</label>
                     <input type="password" id="loginPassword" required placeholder="••••••••" autocomplete="current-password">
                 </div>
-                <button type="submit" class="btn btn-primary" id="loginBtn" style="width: 100%; justify-content: center;">دخول</button>
+                <button type="submit" class="btn btn-dark" id="loginBtn" style="width: 100%; justify-content: center; padding: 12px;">
+                    <i class="fa-solid fa-right-to-bracket"></i> دخول للوحة shop
+                </button>
             </form>
-            <div style="margin-top: 14px; text-align: center;">
-                <a href="index.html" class="btn btn-secondary">← العودة للمتجر</a>
+            <div style="margin-top: 16px; text-align: center;">
+                <a href="index.html" class="btn btn-light"><i class="fa-solid fa-arrow-right"></i> العودة لواجهة shop</a>
             </div>
         </div>
 
         <!-- لوحة التحكم بعد تسجيل الدخول -->
         <div id="dashboardSection" class="hidden">
             <div class="top-bar">
-                <div>
-                    <h1>🧁 لوحة إدارة المتجر</h1>
-                    <small id="adminEmailDisplay" style="color: #7a6858;"></small>
+                <div class="brand-admin">
+                    <i class="fa-solid fa-crown"></i>
+                    <div>
+                        <h1>إدارة متجر الحلويات</h1>
+                        <span>SWEETS SHOP ADMIN</span>
+                        <small id="adminEmailDisplay" style="color: #e4d2c5; font-size: 0.8rem;"></small>
+                    </div>
                 </div>
                 <div class="top-actions">
-                    <a href="index.html" class="btn btn-secondary">عرض المتجر 🛒</a>
-                    <button type="button" class="btn btn-danger" id="logoutBtn">تسجيل الخروج</button>
+                    <a href="index.html" class="btn btn-gold"><i class="fa-solid fa-store"></i> عرض shop</a>
+                    <button type="button" class="btn btn-danger" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> خروج</button>
                 </div>
             </div>
 
@@ -248,12 +314,12 @@
 
             <!-- إضافة منتج جديد -->
             <div class="card">
-                <h2>➕ إضافة حلوى جديدة</h2>
+                <h2><i class="fa-solid fa-circle-plus"></i> إضافة صنف جديد إلى shop</h2>
                 <form id="addProductForm">
                     <div class="grid-2">
                         <div class="form-group">
                             <label for="prodName">اسم المنتج *</label>
-                            <input type="text" id="prodName" required placeholder="مثال: تشيز كيك لوتس">
+                            <input type="text" id="prodName" required placeholder="مثال: كيك شوكولاتة فاخر">
                         </div>
                         <div class="form-group">
                             <label for="prodCategory">القسم *</label>
@@ -268,11 +334,11 @@
                     <div class="grid-2">
                         <div class="form-group">
                             <label for="prodPrice">السعر (د.ل) *</label>
-                            <input type="number" id="prodPrice" step="0.01" min="0" required placeholder="مثال: 25">
+                            <input type="number" id="prodPrice" step="0.01" min="0" required placeholder="مثال: 45">
                         </div>
                         <div class="form-group">
                             <label for="prodImg">رابط الصورة *</label>
-                            <input type="url" id="prodImg" required placeholder="https://example.com/image.jpg">
+                            <input type="url" id="prodImg" required placeholder="https://example.com/cake.jpg">
                         </div>
                     </div>
 
@@ -281,15 +347,17 @@
                         <textarea id="prodDesc" rows="2" placeholder="وصف مختصر للنكهة أو الحجم..."></textarea>
                     </div>
 
-                    <button type="submit" class="btn btn-primary" id="addProductBtn">حفظ المنتج في المتجر</button>
+                    <button type="submit" class="btn btn-dark" id="addProductBtn">
+                        <i class="fa-solid fa-check"></i> حفظ المنتج في المتجر
+                    </button>
                 </form>
             </div>
 
             <!-- قائمة المنتجات الحالية -->
             <div class="card">
-                <h2>📦 المنتجات الحالية في قاعدة البيانات</h2>
+                <h2><i class="fa-solid fa-boxes-stacked"></i> المنتجات الحالية في قاعدة البيانات</h2>
                 <div class="products-list" id="adminProductsList">
-                    <p style="color: #7a6858;">جاري تحميل المنتجات...</p>
+                    <p style="color: var(--text-muted);">جاري تحميل المنتجات...</p>
                 </div>
             </div>
         </div>
@@ -367,7 +435,7 @@
             const password = document.getElementById("loginPassword").value;
 
             loginBtn.disabled = true;
-            loginBtn.textContent = "جاري الدخول...";
+            loginBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري الدخول...`;
 
             try {
                 await account.createEmailPasswordSession(email, password);
@@ -377,7 +445,7 @@
                 showLoginError(err.message || "بيانات الدخول غير صحيحة.");
             } finally {
                 loginBtn.disabled = false;
-                loginBtn.textContent = "دخول";
+                loginBtn.innerHTML = `<i class="fa-solid fa-right-to-bracket"></i> دخول للوحة shop`;
             }
         });
 
@@ -391,7 +459,7 @@
         });
 
         async function loadProducts() {
-            adminProductsList.innerHTML = `<p style="color: #7a6858;">جاري تحميل المنتجات...</p>`;
+            adminProductsList.innerHTML = `<p style="color: var(--text-muted);">جاري تحميل المنتجات...</p>`;
             try {
                 const res = await databases.listDocuments(
                     APPWRITE_CONFIG.databaseId,
@@ -400,20 +468,22 @@
                 );
 
                 if (!res.documents.length) {
-                    adminProductsList.innerHTML = `<p style="color: #7a6858;">لا توجد منتجات مضافة بعد.</p>`;
+                    adminProductsList.innerHTML = `<p style="color: var(--text-muted);">لا توجد منتجات مضافة بعد.</p>`;
                     return;
                 }
 
                 adminProductsList.innerHTML = res.documents.map((doc) => `
                     <div class="product-item">
                         <div>
-                            <img src="${escapeHtml(doc.img || "")}" alt="${escapeHtml(doc.name || "")}" onerror="this.src='https://via.placeholder.com/300x150?text=Sweet'">
-                            <div class="product-meta" style="margin-top: 8px;">${escapeHtml(doc.category || "")}</div>
-                            <h3 style="font-size: 1rem; margin: 4px 0;">${escapeHtml(doc.name || "")}</h3>
-                            <p style="font-size: 0.85rem; color: #665548; margin-bottom: 6px;">${escapeHtml(doc.desc || "")}</p>
+                            <img src="${escapeHtml(doc.img || "")}" alt="${escapeHtml(doc.name || "")}" onerror="this.src='https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500'">
+                            <div class="product-meta">${escapeHtml(doc.category || "")}</div>
+                            <h3 style="font-size: 1.02rem; font-weight: 800; color: var(--primary-dark); margin: 4px 0;">${escapeHtml(doc.name || "")}</h3>
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">${escapeHtml(doc.desc || "بدون وصف")}</p>
                             <div class="product-price">${Number(doc.price || 0).toFixed(2)} د.ل</div>
                         </div>
-                        <button type="button" class="btn btn-danger" onclick="deleteProduct('${doc.$id}')">حذف</button>
+                        <button type="button" class="btn btn-danger" onclick="deleteProduct('${doc.$id}')">
+                            <i class="fa-solid fa-trash"></i> حذف
+                        </button>
                     </div>
                 `).join("");
             } catch (err) {
@@ -435,7 +505,7 @@
             };
 
             addProductBtn.disabled = true;
-            addProductBtn.textContent = "جاري الحفظ...";
+            addProductBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...`;
 
             try {
                 await databases.createDocument(
@@ -457,7 +527,7 @@
                 showDashError("تعذر إضافة المنتج: " + (err.message || "تأكدي من تطابق أسماء الأعمدة ونوع البيانات."));
             } finally {
                 addProductBtn.disabled = false;
-                addProductBtn.textContent = "حفظ المنتج في المتجر";
+                addProductBtn.innerHTML = `<i class="fa-solid fa-check"></i> حفظ المنتج في المتجر`;
             }
         });
 
