@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لوحة التحكم | إدارة متجر الحلويات</title>
+    <title>لوحة إدارة المتجر | Sweets Shop</title>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -11,8 +11,8 @@
             --accent-color: #e88a7a;
             --bg-color: #fdfaf6;
             --card-bg: #ffffff;
-            --danger-color: #d9534f;
-            --success-color: #28a745;
+            --danger-color: #c93b3b;
+            --success-color: #1f7a3f;
         }
 
         * {
@@ -26,289 +26,467 @@
             background-color: var(--bg-color);
             color: #2c1d11;
             padding: 20px 5%;
+            min-height: 100vh;
         }
 
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: white;
-            padding: 15px 20px;
-            border-radius: 12px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            margin-bottom: 25px;
-        }
-
-        .header h1 {
-            font-size: 1.4rem;
-            color: var(--primary-color);
-        }
-
-        .view-shop-btn {
-            background: var(--primary-color);
-            color: white;
-            text-decoration: none;
-            padding: 8px 16px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: bold;
-        }
-
-        .main-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-            max-width: 1200px;
+        .container {
+            max-width: 900px;
             margin: 0 auto;
         }
 
-        .card {
-            background: white;
-            padding: 25px;
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: var(--card-bg);
+            padding: 16px 20px;
             border-radius: 12px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+            margin-bottom: 22px;
+        }
+
+        .top-bar h1 {
+            font-size: 1.35rem;
+            color: var(--primary-color);
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            padding: 9px 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: #fff;
+        }
+
+        .btn-secondary {
+            background: #efe6dc;
+            color: var(--primary-color);
+        }
+
+        .btn-danger {
+            background: var(--danger-color);
+            color: #fff;
+            padding: 7px 12px;
+            font-size: 0.85rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 24px 20px;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+            margin-bottom: 24px;
+        }
+
+        .login-card {
+            max-width: 420px;
+            margin: 40px auto;
+            border-top: 5px solid var(--primary-color);
         }
 
         .card h2 {
             font-size: 1.2rem;
             color: var(--primary-color);
-            margin-bottom: 20px;
-            border-bottom: 2px solid var(--bg-color);
-            padding-bottom: 10px;
+            margin-bottom: 16px;
         }
 
         .form-group {
-            margin-bottom: 15px;
+            margin-bottom: 14px;
         }
 
         label {
             display: block;
             margin-bottom: 6px;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
         }
 
         input, select, textarea {
             width: 100%;
-            padding: 10px;
+            padding: 10px 12px;
             border: 1px solid #ddd;
             border-radius: 8px;
             font-size: 0.95rem;
             outline: none;
+            background: #fff;
         }
 
         input:focus, select:focus, textarea:focus {
             border-color: var(--accent-color);
         }
 
-        .submit-btn {
-            width: 100%;
-            background: var(--accent-color);
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
         }
 
-        .submit-btn:hover {
-            opacity: 0.9;
+        .msg {
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            font-size: 0.9rem;
+            display: none;
+            line-height: 1.5;
+        }
+
+        .msg-error {
+            background: #fdecea;
+            color: var(--danger-color);
+            border: 1px solid #f5c2c0;
+        }
+
+        .msg-success {
+            background: #eaf7ee;
+            color: var(--success-color);
+            border: 1px solid #b8e2c6;
         }
 
         .products-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .product-item {
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 12px;
+            background: #fffdfb;
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            max-height: 500px;
-            overflow-y: auto;
-        }
-
-        .admin-product-item {
-            display: flex;
-            align-items: center;
             justify-content: space-between;
-            padding: 10px;
-            border: 1px solid #eee;
-            border-radius: 8px;
-            background: #fafafa;
+            gap: 10px;
         }
 
-        .admin-product-item img {
-            width: 50px;
-            height: 50px;
+        .product-item img {
+            width: 100%;
+            height: 150px;
             object-fit: cover;
-            border-radius: 6px;
+            border-radius: 8px;
+            background: #f3ece4;
         }
 
-        .item-details {
-            flex-grow: 1;
-            margin: 0 12px;
+        .product-meta {
+            font-size: 0.82rem;
+            color: #7a6858;
         }
 
-        .item-details h4 {
-            font-size: 0.95rem;
-            color: var(--primary-color);
+        .product-price {
+            font-weight: bold;
+            color: var(--accent-color);
+            font-size: 1rem;
         }
 
-        .item-details span {
-            font-size: 0.85rem;
-            color: #666;
-        }
-
-        .delete-btn {
-            background: var(--danger-color);
-            color: white;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.85rem;
+        .hidden {
+            display: none !important;
         }
     </style>
 </head>
 <body>
-
-    <div class="header">
-        <h1>⚙️ لوحة تحكم متجر الحلويات</h1>
-        <a href="index.html" class="view-shop-btn">معاينة المتجر 🛒</a>
-    </div>
-
-    <div class="main-grid">
-        
-        <!-- نموذج إضافة منتج جديد -->
-        <div class="card">
-            <h2>إضافة حلوى جديدة</h2>
-            <form id="addProductForm" onsubmit="handleAddProduct(event)">
+    <div class="container">
+        <!-- شاشة تسجيل الدخول -->
+        <div class="card login-card" id="loginSection">
+            <h2>🔐 تسجيل دخول الإدارة</h2>
+            <div class="msg msg-error" id="loginError"></div>
+            <form id="loginForm">
                 <div class="form-group">
-                    <label for="prodName">اسم المنتج *</label>
-                    <input type="text" id="prodName" required placeholder="مثال: كيكة التوت الدافئة">
+                    <label for="loginEmail">البريد الإلكتروني</label>
+                    <input type="email" id="loginEmail" required placeholder="admin@example.com" autocomplete="email">
                 </div>
-
                 <div class="form-group">
-                    <label for="prodCategory">القسم *</label>
-                    <select id="prodCategory" required>
-                        <option value="cakes">كيك وتورتات</option>
-                        <option value="chocolate">شوكولاتة</option>
-                        <option value="pastry">معجنات وحلويات</option>
-                    </select>
+                    <label for="loginPassword">كلمة المرور</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••" autocomplete="current-password">
                 </div>
-
-                <div class="form-group">
-                    <label for="prodPrice">السعر (د.ل) *</label>
-                    <input type="number" id="prodPrice" required placeholder="مثال: 35">
-                </div>
-
-                <div class="form-group">
-                    <label for="prodImg">رابط صورة المنتج (URL) *</label>
-                    <input type="url" id="prodImg" required placeholder="https://example.com/image.jpg">
-                    <small style="color:#777; font-size:0.8rem;">يمكنك استخدام مواقع رفع الصور المباشرة من الهاتف (مثل ImgBB أو Postimages).</small>
-                </div>
-
-                <div class="form-group">
-                    <label for="prodDesc">الوصف</label>
-                    <textarea id="prodDesc" rows="3" placeholder="وصف سريع لمكونات الحلوى..."></textarea>
-                </div>
-
-                <button type="submit" class="submit-btn">حفظ وإضافة المنتج</button>
+                <button type="submit" class="btn btn-primary" id="loginBtn" style="width: 100%; justify-content: center;">دخول</button>
             </form>
-        </div>
-
-        <!-- قائمة المنتجات الحالية والإدارة -->
-        <div class="card">
-            <h2>المنتجات المعروضة حالياً</h2>
-            <div class="products-list" id="adminProductsList">
-                <!-- تحميل المنتجات ديناميكياً -->
+            <div style="margin-top: 14px; text-align: center;">
+                <a href="index.html" class="btn btn-secondary">← العودة للمتجر</a>
             </div>
         </div>
 
+        <!-- لوحة التحكم بعد تسجيل الدخول -->
+        <div id="dashboardSection" class="hidden">
+            <div class="top-bar">
+                <div>
+                    <h1>🧁 لوحة إدارة المتجر</h1>
+                    <small id="adminEmailDisplay" style="color: #7a6858;"></small>
+                </div>
+                <div class="top-actions">
+                    <a href="index.html" class="btn btn-secondary">عرض المتجر 🛒</a>
+                    <button type="button" class="btn btn-danger" id="logoutBtn">تسجيل الخروج</button>
+                </div>
+            </div>
+
+            <div class="msg msg-error" id="dashError"></div>
+            <div class="msg msg-success" id="dashSuccess"></div>
+
+            <!-- إضافة منتج جديد -->
+            <div class="card">
+                <h2>➕ إضافة حلوى جديدة</h2>
+                <form id="addProductForm">
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="prodName">اسم المنتج *</label>
+                            <input type="text" id="prodName" required placeholder="مثال: تشيز كيك لوتس">
+                        </div>
+                        <div class="form-group">
+                            <label for="prodCategory">القسم *</label>
+                            <select id="prodCategory" required>
+                                <option value="كيك وتورتات">كيك وتورتات</option>
+                                <option value="شوكولاتة وحلويات">شوكولاتة وحلويات</option>
+                                <option value="معجنات وبوكسات">معجنات وبوكسات</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="prodPrice">السعر (د.ل) *</label>
+                            <input type="number" id="prodPrice" step="0.01" min="0" required placeholder="مثال: 25">
+                        </div>
+                        <div class="form-group">
+                            <label for="prodImg">رابط الصورة *</label>
+                            <input type="url" id="prodImg" required placeholder="https://example.com/image.jpg">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prodDesc">الوصف (اختياري)</label>
+                        <textarea id="prodDesc" rows="2" placeholder="وصف مختصر للنكهة أو الحجم..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="addProductBtn">حفظ المنتج في المتجر</button>
+                </form>
+            </div>
+
+            <!-- قائمة المنتجات الحالية -->
+            <div class="card">
+                <h2>📦 المنتجات الحالية في قاعدة البيانات</h2>
+                <div class="products-list" id="adminProductsList">
+                    <p style="color: #7a6858;">جاري تحميل المنتجات...</p>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <script>
-        // المنتجات المبدئية في حال كانت الذاكرة فارغة
-        const defaultProducts = [
-            { id: 1, name: "كيكة الشوكولاتة الفاخرة", category: "cakes", price: 45, img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400", desc: "كيك شوكولاتة غنية بالغاناش والطبقات المتميزة" },
-            { id: 2, name: "علبة شوكولاتة مكسرات", category: "chocolate", price: 60, img: "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=400", desc: "تشكيلة قطع شوكولاتة بلجيكية بحشوة البندق" },
-            { id: 3, name: "كرواسون وتارت فواكه", category: "pastry", price: 25, img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400", desc: "تارت الفواكه الطازجة مع الكاسترد المتقن" }
-        ];
+    <script type="module">
+        import { Client, Account, Databases, ID, Query, Permission, Role } from "https://cdn.jsdelivr.net/npm/appwrite@16.0.2/+esm";
 
-        // جلب المنتجات من localStorage أو استخدام الافتراضية
-        function getStoredProducts() {
-            const stored = localStorage.getItem('sweet_products');
-            if (stored) {
-                return JSON.parse(stored);
-            } else {
-                localStorage.setItem('sweet_products', JSON.stringify(defaultProducts));
-                return defaultProducts;
+        const APPWRITE_CONFIG = {
+            endpoint: "https://nyc.cloud.appwrite.io/v1",
+            projectId: "6b105dc7003c085e002c",
+            databaseId: "6b1074d3000c37df2523",
+            tableOrCollectionId: "6b1074eb001fd2a24117"
+        };
+
+        const client = new Client()
+            .setEndpoint(APPWRITE_CONFIG.endpoint)
+            .setProject(APPWRITE_CONFIG.projectId);
+
+        const account = new Account(client);
+        const databases = new Databases(client);
+
+        const loginSection = document.getElementById("loginSection");
+        const dashboardSection = document.getElementById("dashboardSection");
+        const loginForm = document.getElementById("loginForm");
+        const loginError = document.getElementById("loginError");
+        const loginBtn = document.getElementById("loginBtn");
+        const logoutBtn = document.getElementById("logoutBtn");
+        const adminEmailDisplay = document.getElementById("adminEmailDisplay");
+        const dashError = document.getElementById("dashError");
+        const dashSuccess = document.getElementById("dashSuccess");
+        const addProductForm = document.getElementById("addProductForm");
+        const addProductBtn = document.getElementById("addProductBtn");
+        const adminProductsList = document.getElementById("adminProductsList");
+
+        function showLoginError(message) {
+            loginError.textContent = message;
+            loginError.style.display = "block";
+        }
+
+        function clearLoginError() {
+            loginError.style.display = "none";
+        }
+
+        function showDashSuccess(message) {
+            dashError.style.display = "none";
+            dashSuccess.textContent = message;
+            dashSuccess.style.display = "block";
+        }
+
+        function showDashError(message) {
+            dashSuccess.style.display = "none";
+            dashError.textContent = message;
+            dashError.style.display = "block";
+        }
+
+        async function checkSession() {
+            try {
+                const user = await account.get();
+                adminEmailDisplay.textContent = `الحساب: ${user.email}`;
+                loginSection.classList.add("hidden");
+                dashboardSection.classList.remove("hidden");
+                await loadProducts();
+            } catch {
+                dashboardSection.classList.add("hidden");
+                loginSection.classList.remove("hidden");
             }
         }
 
-        // عرض المنتجات في لوحة التحكم
-        function renderAdminProducts() {
-            const products = getStoredProducts();
-            const container = document.getElementById('adminProductsList');
-
-            if (products.length === 0) {
-                container.innerHTML = '<p style="text-align:center; color:#888;">لا توجد منتجات حالياً.</p>';
-                return;
-            }
-
-            container.innerHTML = products.map(p => `
-                <div class="admin-product-item">
-                    <img src="${p.img}" alt="${p.name}">
-                    <div class="item-details">
-                        <h4>${p.name}</h4>
-                        <span>${p.price} د.ل - (${getCategoryName(p.category)})</span>
-                    </div>
-                    <button class="delete-btn" onclick="deleteProduct(${p.id})">حذف 🗑️</button>
-                </div>
-            `).join('');
-        }
-
-        // ترجمة اسم القسم
-        function getCategoryName(cat) {
-            if (cat === 'cakes') return 'كيك وتورتات';
-            if (cat === 'chocolate') return 'شوكولاتة';
-            if (cat === 'pastry') return 'معجنات وحلويات';
-            return cat;
-        }
-
-        // إضافة منتج جديد
-        function handleAddProduct(e) {
+        loginForm.addEventListener("submit", async (e) => {
             e.preventDefault();
-            
-            const products = getStoredProducts();
-            const newProduct = {
-                id: Date.now(),
-                name: document.getElementById('prodName').value,
-                category: document.getElementById('prodCategory').value,
-                price: parseFloat(document.getElementById('prodPrice').value),
-                img: document.getElementById('prodImg').value,
-                desc: document.getElementById('prodDesc').value
+            clearLoginError();
+
+            const email = document.getElementById("loginEmail").value.trim();
+            const password = document.getElementById("loginPassword").value;
+
+            loginBtn.disabled = true;
+            loginBtn.textContent = "جاري الدخول...";
+
+            try {
+                await account.createEmailPasswordSession(email, password);
+                loginForm.reset();
+                await checkSession();
+            } catch (err) {
+                showLoginError(err.message || "بيانات الدخول غير صحيحة.");
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.textContent = "دخول";
+            }
+        });
+
+        logoutBtn.addEventListener("click", async () => {
+            try {
+                await account.deleteSession({ sessionId: "current" });
+            } catch {
+                // تجاهل خطأ الجلسة المنتهية
+            }
+            await checkSession();
+        });
+
+        async function loadProducts() {
+            adminProductsList.innerHTML = `<p style="color: #7a6858;">جاري تحميل المنتجات...</p>`;
+            try {
+                const res = await databases.listDocuments(
+                    APPWRITE_CONFIG.databaseId,
+                    APPWRITE_CONFIG.tableOrCollectionId,
+                    [Query.orderDesc("$createdAt")]
+                );
+
+                if (!res.documents.length) {
+                    adminProductsList.innerHTML = `<p style="color: #7a6858;">لا توجد منتجات مضافة بعد.</p>`;
+                    return;
+                }
+
+                adminProductsList.innerHTML = res.documents.map((doc) => `
+                    <div class="product-item">
+                        <div>
+                            <img src="${escapeHtml(doc.img || "")}" alt="${escapeHtml(doc.name || "")}" onerror="this.src='https://via.placeholder.com/300x150?text=Sweet'">
+                            <div class="product-meta" style="margin-top: 8px;">${escapeHtml(doc.category || "")}</div>
+                            <h3 style="font-size: 1rem; margin: 4px 0;">${escapeHtml(doc.name || "")}</h3>
+                            <p style="font-size: 0.85rem; color: #665548; margin-bottom: 6px;">${escapeHtml(doc.desc || "")}</p>
+                            <div class="product-price">${Number(doc.price || 0).toFixed(2)} د.ل</div>
+                        </div>
+                        <button type="button" class="btn btn-danger" onclick="deleteProduct('${doc.$id}')">حذف</button>
+                    </div>
+                `).join("");
+            } catch (err) {
+                showDashError("تعذر جلب المنتجات: " + (err.message || "تأكدي من اسم الجدول والصلاحيات."));
+            }
+        }
+
+        addProductForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            dashError.style.display = "none";
+            dashSuccess.style.display = "none";
+
+            const payload = {
+                name: document.getElementById("prodName").value.trim(),
+                category: document.getElementById("prodCategory").value,
+                price: Number(document.getElementById("prodPrice").value),
+                img: document.getElementById("prodImg").value.trim(),
+                desc: document.getElementById("prodDesc").value.trim()
             };
 
-            products.push(newProduct);
-            localStorage.setItem('sweet_products', JSON.stringify(products));
-            
-            alert('تمت إضافة المنتج بنجاح!');
-            document.getElementById('addProductForm').reset();
-            renderAdminProducts();
-        }
+            addProductBtn.disabled = true;
+            addProductBtn.textContent = "جاري الحفظ...";
 
-        // حذف منتج
-        function deleteProduct(id) {
-            if (confirm('هل أنت تأكد من رغبتك في حذف هذا المنتج؟')) {
-                let products = getStoredProducts();
-                products = products.filter(p => p.id !== id);
-                localStorage.setItem('sweet_products', JSON.stringify(products));
-                renderAdminProducts();
+            try {
+                await databases.createDocument(
+                    APPWRITE_CONFIG.databaseId,
+                    APPWRITE_CONFIG.tableOrCollectionId,
+                    ID.unique(),
+                    payload,
+                    [
+                        Permission.read(Role.any()),
+                        Permission.update(Role.users()),
+                        Permission.delete(Role.users())
+                    ]
+                );
+
+                addProductForm.reset();
+                showDashSuccess("تمت إضافة المنتج بنجاح وسيظهر للزوار في المتجر.");
+                await loadProducts();
+            } catch (err) {
+                showDashError("تعذر إضافة المنتج: " + (err.message || "تأكدي من تطابق أسماء الأعمدة ونوع البيانات."));
+            } finally {
+                addProductBtn.disabled = false;
+                addProductBtn.textContent = "حفظ المنتج في المتجر";
             }
+        });
+
+        window.deleteProduct = async function (docId) {
+            if (!confirm("هل أنتِ متأكدة من حذف هذا المنتج؟")) return;
+
+            try {
+                await databases.deleteDocument(
+                    APPWRITE_CONFIG.databaseId,
+                    APPWRITE_CONFIG.tableOrCollectionId,
+                    docId
+                );
+                showDashSuccess("تم حذف المنتج بنجاح.");
+                await loadProducts();
+            } catch (err) {
+                showDashError("تعذر حذف المنتج: " + (err.message || ""));
+            }
+        };
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
         }
 
-        // التشغيل الأولي
-        renderAdminProducts();
+        checkSession();
     </script>
 </body>
 </html>
