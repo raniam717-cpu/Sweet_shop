@@ -1,20 +1,18 @@
-here <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>متجر الحلويات الفاخرة | Sweet Shop</title>
-    <!-- خط تجولي العربي -->
+    <title>متجر الحلويات | Sweets Shop</title>
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-    
     <style>
         :root {
-            --primary-color: #5c3d2e;     /* بني شوكولاتي دافئ */
-            --accent-color: #e88a7a;      /* وردي ناعم للحلويات */
-            --bg-color: #fdfaf6;          /* خلفية كريمية هادئة */
+            --primary-color: #5c3d2e;
+            --accent-color: #e88a7a;
+            --bg-color: #fdfaf6;
             --card-bg: #ffffff;
             --text-dark: #2c1d11;
-            --shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            --text-muted: #7a6858;
         }
 
         * {
@@ -27,534 +25,222 @@ here <!DOCTYPE html>
         body {
             background-color: var(--bg-color);
             color: var(--text-dark);
-            padding-bottom: 80px;
+            line-height: 1.6;
         }
 
-        /* الهيدر وشريط التنقل */
         header {
-            background-color: var(--card-bg);
+            background: var(--card-bg);
             padding: 15px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: var(--shadow);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
             position: sticky;
             top: 0;
             z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
-        .logo {
+        .brand {
             font-size: 1.4rem;
             font-weight: 700;
             color: var(--primary-color);
         }
 
-        .logo span {
-            color: var(--accent-color);
-        }
-
         .header-actions {
             display: flex;
-            align-items: center;
             gap: 10px;
-        }
-
-        .admin-link-btn {
-            background: #f5ebe6;
-            color: var(--primary-color);
-            text-decoration: none;
-            padding: 8px 14px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: 0.3s;
-        }
-
-        .admin-link-btn:hover {
-            background: #ead7ce;
-        }
-
-        .cart-icon-btn {
-            background: var(--primary-color);
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.95rem;
-            font-weight: 600;
-            display: flex;
             align-items: center;
-            gap: 8px;
-            transition: 0.3s;
         }
 
-        .cart-icon-btn:hover {
+        .btn {
+            border: none;
+            padding: 9px 15px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
             background: var(--accent-color);
+            color: #fff;
         }
 
-        .cart-count {
-            background: var(--accent-color);
-            color: white;
-            border-radius: 50%;
-            padding: 2px 7px;
-            font-size: 0.8rem;
-        }
-
-        /* القسم الرئيسي / البانر */
-        .hero {
-            text-align: center;
-            padding: 40px 20px;
-            background: linear-gradient(135deg, #fff5f2, #fdfaf6);
-            border-bottom: 1px solid #fae5df;
-        }
-
-        .hero h1 {
+        .btn-outline {
+            background: #f5ede4;
             color: var(--primary-color);
-            font-size: 2rem;
-            margin-bottom: 10px;
         }
 
-        .hero p {
-            color: #7a6858;
-            font-size: 1rem;
+        .container {
+            max-width: 1100px;
+            margin: 24px auto;
+            padding: 0 5%;
         }
 
-        /* شريط الأقسام */
         .categories {
             display: flex;
-            justify-content: center;
             gap: 10px;
-            padding: 20px 5%;
             flex-wrap: wrap;
+            margin-bottom: 22px;
         }
 
         .cat-btn {
-            background: var(--card-bg);
-            border: 1px solid #ebdcd5;
-            padding: 8px 18px;
-            border-radius: 15px;
-            cursor: pointer;
-            font-weight: 500;
+            border: 1px solid #e2d5c7;
+            background: #fff;
             color: var(--primary-color);
-            transition: 0.3s;
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
         }
 
-        .cat-btn.active, .cat-btn:hover {
-            background: var(--accent-color);
-            color: white;
-            border-color: var(--accent-color);
+        .cat-btn.active {
+            background: var(--primary-color);
+            color: #fff;
+            border-color: var(--primary-color);
         }
 
-        /* شبكة عرض المنتجات */
         .products-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
             gap: 20px;
-            padding: 10px 5% 40px;
-            max-width: 1200px;
-            margin: 0 auto;
         }
 
-        .product-card {
+        .card {
             background: var(--card-bg);
-            border-radius: 12px;
+            border-radius: 14px;
             overflow: hidden;
-            box-shadow: var(--shadow);
-            transition: transform 0.3s;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
             display: flex;
             flex-direction: column;
+            justify-content: space-between;
         }
 
-        .product-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .product-img {
+        .card img {
             width: 100%;
             height: 180px;
             object-fit: cover;
+            background: #f4ece3;
         }
 
-        .product-info {
-            padding: 15px;
+        .card-body {
+            padding: 14px;
+            flex: 1;
             display: flex;
             flex-direction: column;
-            flex-grow: 1;
+            justify-content: space-between;
+            gap: 10px;
         }
 
-        .product-title {
-            font-size: 1.1rem;
-            font-weight: 700;
+        .cat-tag {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .card-title {
+            font-size: 1.08rem;
             color: var(--primary-color);
-            margin-bottom: 5px;
+            margin: 2px 0;
         }
 
-        .product-desc {
-            font-size: 0.85rem;
-            color: #8c7b6c;
-            margin-bottom: 12px;
-            flex-grow: 1;
+        .card-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
         }
 
-        .product-bottom {
+        .card-footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 10px;
+            margin-top: 8px;
         }
 
-        .product-price {
+        .price {
             font-weight: 700;
-            color: var(--primary-color);
-            font-size: 1.1rem;
+            color: var(--accent-color);
+            font-size: 1.05rem;
         }
 
-        .add-btn {
-            background: var(--accent-color);
-            color: white;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: 0.2s;
-        }
-
-        .add-btn:hover {
-            opacity: 0.9;
-        }
-
-        /* لوحة سلة التسوق الجانبية */
-        .cart-drawer {
+        /* نافذة السلة */
+        .cart-modal {
             position: fixed;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            max-width: 380px;
-            height: 100%;
-            background: white;
-            box-shadow: 2px 0 15px rgba(0,0,0,0.2);
-            z-index: 1000;
-            transition: left 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .cart-drawer.open {
-            left: 0;
-        }
-
-        .cart-header {
-            background: var(--primary-color);
-            color: white;
-            padding: 15px 20px;
-            display: flex;
-            justify-content: space-between;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            display: none;
+            justify-content: center;
             align-items: center;
+            padding: 16px;
+            z-index: 200;
         }
 
-        .close-cart {
-            background: none;
-            border: none;
-            color: white;
-            font-size: 1.5rem;
-            cursor: pointer;
+        .cart-modal.open {
+            display: flex;
         }
 
-        .cart-items {
-            flex-grow: 1;
+        .cart-box {
+            background: #fff;
+            width: 100%;
+            max-width: 460px;
+            border-radius: 14px;
+            padding: 20px;
+            max-height: 88vh;
             overflow-y: auto;
-            padding: 15px;
         }
 
         .cart-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 0;
-            border-bottom: 1px solid #eee;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0e8df;
+            gap: 8px;
         }
 
-        .cart-item-info h4 {
-            font-size: 0.95rem;
-            color: var(--primary-color);
-        }
-
-        .cart-item-info span {
-            font-size: 0.85rem;
-            color: #777;
-        }
-
-        .cart-item-qty {
+        .qty-controls {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
 
         .qty-btn {
-            background: #f0f0f0;
-            border: none;
-            width: 24px;
-            height: 24px;
-            border-radius: 4px;
+            width: 26px;
+            height: 26px;
+            border: 1px solid #ddd;
+            background: #faf6f2;
+            border-radius: 6px;
             cursor: pointer;
             font-weight: bold;
         }
 
-        .cart-footer {
-            padding: 20px;
-            background: #fdfaf6;
-            border-top: 1px solid #eee;
-        }
-
-        .total-price {
-            display: flex;
-            justify-content: space-between;
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            margin-bottom: 15px;
-        }
-
-        .whatsapp-btn {
+        .form-input {
             width: 100%;
-            background: #25d366;
-            color: white;
-            border: none;
-            padding: 12px;
+            padding: 9px 11px;
+            border: 1px solid #ddd;
             border-radius: 8px;
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.4);
-            z-index: 999;
-            display: none;
-        }
-
-        .overlay.active {
-            display: block;
+            margin-top: 8px;
+            font-size: 0.92rem;
         }
     </style>
 </head>
 <body>
-
-    <!-- الهيدر -->
     <header>
-        <div class="logo">بيت <span>الحلويات</span></div>
+        <div class="brand">🍰 متجر الحلويات</div>
         <div class="header-actions">
-            <a href="admin.html" class="admin-link-btn">⚙️ الإدارة</a>
-            <button class="cart-icon-btn" onclick="toggleCart()">
-                🛒 السلة <span class="cart-count" id="cartCount">0</span>
+            <button type="button" class="btn btn-primary" onclick="openCart()">
+                السلة (<span id="cartCount">0</span>)
             </button>
+            <a href="admin.html" class="btn btn-outline">الإدارة</a>
         </div>
     </header>
 
-    <!-- البانر -->
-    <section class="hero">
-        <h1>أشهى الحلويات الطازجة يومياً</h1>
-        <p>اختر حلوياتك المفضلة واطلب مباشرة عبر الواتساب</p>
-    </section>
-
-    <!-- فلترة الأقسام -->
-    <div class="categories">
-        <button class="cat-btn active" onclick="filterProducts('all', this)">الكل</button>
-        <button class="cat-btn" onclick="filterProducts('cakes', this)">كيك وتورتات</button>
-        <button class="cat-btn" onclick="filterProducts('chocolate', this)">شوكولاتة</button>
-        <button class="cat-btn" onclick="filterProducts('pastry', this)">معجنات وحلويات</button>
-    </div>
-
-    <!-- شبكة المنتجات -->
-    <div class="products-grid" id="productsGrid">
-        <!-- سيتم تحميل المنتجات تلقائياً عبر JavaScript -->
-    </div>
-
-    <!-- خلفية تعتيم عند فتح السلة -->
-    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
-
-    <!-- سلة التسوق الجانبية -->
-    <div class="cart-drawer" id="cartDrawer">
-        <div class="cart-header">
-            <h3>سلة الطلبات</h3>
-            <button class="close-cart" onclick="toggleCart()">&times;</button>
-        </div>
-        <div class="cart-items" id="cartItems">
-            <p style="text-align: center; color: #888; margin-top: 30px;">السلة فارغة حالياً</p>
-        </div>
-        <div class="cart-footer">
-            <div class="total-price">
-                <span>الإجمالي:</span>
-                <span id="cartTotal">0 د.ل</span>
-            </div>
-            <button class="whatsapp-btn" onclick="checkoutWhatsApp()">
-                💬 إتمام الطلب عبر الواتساب
-            </button>
-        </div>
-    </div>
-
-    <script>
-        // رقم الواتساب الخاص بالمتجر (قم بتغييره برقمك بالصيغة الدولية دون + أو أصفار بادئة)
-        const STORE_PHONE = "218900000000";
-
-        // المنتجات المبدئية في حال عدم وجود منتجات محفوظة بعد
-        const defaultProducts = [
-            { id: 1, name: "كيكة الشوكولاتة الفاخرة", category: "cakes", price: 45, img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400", desc: "كيك شوكولاتة غنية بالغاناش والطبقات المتميزة" },
-            { id: 2, name: "علبة شوكولاتة مكسرات", category: "chocolate", price: 60, img: "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=400", desc: "تشكيلة قطع شوكولاتة بلجيكية بحشوة البندق" },
-            { id: 3, name: "كرواسون وتارت فواكه", category: "pastry", price: 25, img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400", desc: "تارت الفواكه الطازجة مع الكاسترد المتقن" },
-            { id: 4, name: "تشيز كيك الفراولة", category: "cakes", price: 40, img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=400", desc: "تشيز كيك بارد مع صوص الفراولة الطبيعي" },
-            { id: 5, name: "قطع بتيفور مشكل", category: "pastry", price: 30, img: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400", desc: "بتيفور هش ومقرمش بحشوات المربى والشوكولاتة" }
-        ];
-
-        // جلب المنتجات الديناميكية المخزنة من لوحة التحكم
-        function getLiveProducts() {
-            const stored = localStorage.getItem('sweet_products');
-            if (stored) {
-                return JSON.parse(stored);
-            }
-            localStorage.setItem('sweet_products', JSON.stringify(defaultProducts));
-            return defaultProducts;
-        }
-
-        const products = getLiveProducts();
-        let cart = [];
-
-        // عرض المنتجات في الصفحة
-        function renderProducts(items) {
-            const grid = document.getElementById('productsGrid');
-
-            if (!items || items.length === 0) {
-                grid.innerHTML = '<p style="text-align:center; grid-column:1/-1; color:#888; padding:30px;">لا توجد منتجات في هذا القسم حالياً.</p>';
-                return;
-            }
-
-            grid.innerHTML = items.map(p => `
-                <div class="product-card">
-                    <img src="${p.img}" alt="${p.name}" class="product-img">
-                    <div class="product-info">
-                        <div class="product-title">${p.name}</div>
-                        <div class="product-desc">${p.desc || ''}</div>
-                        <div class="product-bottom">
-                            <div class="product-price">${p.price} د.ل</div>
-                            <button class="add-btn" onclick="addToCart(${p.id})">إضافة +</button>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // فلترة المنتجات حسب القسم
-        function filterProducts(category, btnElement) {
-            document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
-            if (btnElement) {
-                btnElement.classList.add('active');
-            }
-
-            if (category === 'all') {
-                renderProducts(products);
-            } else {
-                renderProducts(products.filter(p => p.category === category));
-            }
-        }
-
-        // إضافة منتج للسلة
-        function addToCart(productId) {
-            const product = products.find(p => p.id === productId);
-            if (!product) return;
-
-            const existItem = cart.find(item => item.id === productId);
-            if (existItem) {
-                existItem.qty++;
-            } else {
-                cart.push({ ...product, qty: 1 });
-            }
-
-            updateCartUI();
-        }
-
-        // تغيير كمية منتج في السلة
-        function changeQty(productId, change) {
-            const item = cart.find(i => i.id === productId);
-            if (item) {
-                item.qty += change;
-                if (item.qty <= 0) {
-                    cart = cart.filter(i => i.id !== productId);
-                }
-            }
-            updateCartUI();
-        }
-
-        // تحديث واجهة السلة
-        function updateCartUI() {
-            const cartItemsContainer = document.getElementById('cartItems');
-            const cartCount = document.getElementById('cartCount');
-            const cartTotal = document.getElementById('cartTotal');
-
-            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-
-            cartCount.innerText = totalQty;
-            cartTotal.innerText = totalPrice + " د.ل";
-
-            if (cart.length === 0) {
-                cartItemsContainer.innerHTML = '<p style="text-align: center; color: #888; margin-top: 30px;">السلة فارغة حالياً</p>';
-                return;
-            }
-
-            cartItemsContainer.innerHTML = cart.map(item => `
-                <div class="cart-item">
-                    <div class="cart-item-info">
-                        <h4>${item.name}</h4>
-                        <span>${item.price} د.ل × ${item.qty} = ${item.price * item.qty} د.ل</span>
-                    </div>
-                    <div class="cart-item-qty">
-                        <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
-                        <span>${item.qty}</span>
-                        <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // فتح وإغلاق السلة
-        function toggleCart() {
-            document.getElementById('cartDrawer').classList.toggle('open');
-            document.getElementById('overlay').classList.toggle('active');
-        }
-
-        // إتمام الطلب والتحويل إلى الواتساب
-        function checkoutWhatsApp() {
-            if (cart.length === 0) {
-                alert("السلة فارغة! قم بإضافة بعض المنتجات أولاً.");
-                return;
-            }
-
-            let message = "مرحباً، أريد طلب المنتجات التالية من المتجر:\n\n";
-            cart.forEach(item => {
-                message += `• ${item.name} (العدد: ${item.qty}) - ${item.price * item.qty} د.ل\n`;
-            });
-
-            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-            message += `\n*الإجمالي:* ${totalPrice} د.ل\n`;
-            message += "\nيرجى تأكيد الطلب وتزويدي بتفاصيل التوصيل.";
-
-            const encodedMessage = encodeURIComponent(message);
-            window.open(`https://wa.me/${STORE_PHONE}?text=${encodedMessage}`, '_blank');
-        }
-
-        // التشغيل الأولي عند فتح الصفحة
-        renderProducts(products);
-    </script>
-</body>
-</html>
+    <main class="container">
+        <div class="categories" id="categoriesBar">
+            <button type="button" class="cat-btn active" data-cat="الكل">الكل</button>
+            <button type="button" class="cat-btn" data-cat="كيك وتورتات">كيك وتورتات</button>
