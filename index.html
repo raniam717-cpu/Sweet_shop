@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+here <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -51,6 +51,27 @@
 
         .logo span {
             color: var(--accent-color);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-link-btn {
+            background: #f5ebe6;
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .admin-link-btn:hover {
+            background: #ead7ce;
         }
 
         .cart-icon-btn {
@@ -333,9 +354,12 @@
     <!-- الهيدر -->
     <header>
         <div class="logo">بيت <span>الحلويات</span></div>
-        <button class="cart-icon-btn" onclick="toggleCart()">
-            🛒 السلة <span class="cart-count" id="cartCount">0</span>
-        </button>
+        <div class="header-actions">
+            <a href="admin.html" class="admin-link-btn">⚙️ الإدارة</a>
+            <button class="cart-icon-btn" onclick="toggleCart()">
+                🛒 السلة <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
     </header>
 
     <!-- البانر -->
@@ -346,10 +370,10 @@
 
     <!-- فلترة الأقسام -->
     <div class="categories">
-        <button class="cat-btn active" onclick="filterProducts('all')">الكل</button>
-        <button class="cat-btn" onclick="filterProducts('cakes')">كيك وتورتات</button>
-        <button class="cat-btn" onclick="filterProducts('chocolate')">شوكولاتة</button>
-        <button class="cat-btn" onclick="filterProducts('pastry')">معجنات وحلويات</button>
+        <button class="cat-btn active" onclick="filterProducts('all', this)">الكل</button>
+        <button class="cat-btn" onclick="filterProducts('cakes', this)">كيك وتورتات</button>
+        <button class="cat-btn" onclick="filterProducts('chocolate', this)">شوكولاتة</button>
+        <button class="cat-btn" onclick="filterProducts('pastry', this)">معجنات وحلويات</button>
     </div>
 
     <!-- شبكة المنتجات -->
@@ -381,11 +405,11 @@
     </div>
 
     <script>
-        // رقم الواتساب الخاص بالمتجر (قم بتغييره برقمك)
-        const STORE_PHONE = "218900000000"; 
+        // رقم الواتساب الخاص بالمتجر (قم بتغييره برقمك بالصيغة الدولية دون + أو أصفار بادئة)
+        const STORE_PHONE = "218900000000";
 
-        // قائمة المنتجات الافتراضية
-        const products = [
+        // المنتجات المبدئية في حال عدم وجود منتجات محفوظة بعد
+        const defaultProducts = [
             { id: 1, name: "كيكة الشوكولاتة الفاخرة", category: "cakes", price: 45, img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400", desc: "كيك شوكولاتة غنية بالغاناش والطبقات المتميزة" },
             { id: 2, name: "علبة شوكولاتة مكسرات", category: "chocolate", price: 60, img: "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=400", desc: "تشكيلة قطع شوكولاتة بلجيكية بحشوة البندق" },
             { id: 3, name: "كرواسون وتارت فواكه", category: "pastry", price: 25, img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400", desc: "تارت الفواكه الطازجة مع الكاسترد المتقن" },
@@ -393,17 +417,34 @@
             { id: 5, name: "قطع بتيفور مشكل", category: "pastry", price: 30, img: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400", desc: "بتيفور هش ومقرمش بحشوات المربى والشوكولاتة" }
         ];
 
+        // جلب المنتجات الديناميكية المخزنة من لوحة التحكم
+        function getLiveProducts() {
+            const stored = localStorage.getItem('sweet_products');
+            if (stored) {
+                return JSON.parse(stored);
+            }
+            localStorage.setItem('sweet_products', JSON.stringify(defaultProducts));
+            return defaultProducts;
+        }
+
+        const products = getLiveProducts();
         let cart = [];
 
         // عرض المنتجات في الصفحة
         function renderProducts(items) {
             const grid = document.getElementById('productsGrid');
+
+            if (!items || items.length === 0) {
+                grid.innerHTML = '<p style="text-align:center; grid-column:1/-1; color:#888; padding:30px;">لا توجد منتجات في هذا القسم حالياً.</p>';
+                return;
+            }
+
             grid.innerHTML = items.map(p => `
                 <div class="product-card">
                     <img src="${p.img}" alt="${p.name}" class="product-img">
                     <div class="product-info">
                         <div class="product-title">${p.name}</div>
-                        <div class="product-desc">${p.desc}</div>
+                        <div class="product-desc">${p.desc || ''}</div>
                         <div class="product-bottom">
                             <div class="product-price">${p.price} د.ل</div>
                             <button class="add-btn" onclick="addToCart(${p.id})">إضافة +</button>
@@ -414,10 +455,12 @@
         }
 
         // فلترة المنتجات حسب القسم
-        function filterProducts(category) {
+        function filterProducts(category, btnElement) {
             document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
-            
+            if (btnElement) {
+                btnElement.classList.add('active');
+            }
+
             if (category === 'all') {
                 renderProducts(products);
             } else {
@@ -428,8 +471,9 @@
         // إضافة منتج للسلة
         function addToCart(productId) {
             const product = products.find(p => p.id === productId);
-            const existItem = cart.find(item => item.id === productId);
+            if (!product) return;
 
+            const existItem = cart.find(item => item.id === productId);
             if (existItem) {
                 existItem.qty++;
             } else {
