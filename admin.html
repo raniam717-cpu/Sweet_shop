@@ -111,10 +111,6 @@
             color: #fff;
         }
 
-        .btn-gold:hover {
-            background: #b08b45;
-        }
-
         .btn-dark {
             background: var(--primary-dark);
             color: #fff;
@@ -127,10 +123,6 @@
         .btn-light {
             background: #f4ece1;
             color: var(--primary-dark);
-        }
-
-        .btn-light:hover {
-            background: #e9dccb;
         }
 
         .btn-danger {
@@ -194,6 +186,19 @@
 
         input:focus, select:focus, textarea:focus {
             border-color: var(--gold-accent);
+        }
+
+        .preview-box {
+            margin-top: 10px;
+            display: none;
+        }
+
+        .preview-box img {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid #e8dfd5;
         }
 
         .grid-2 {
@@ -337,8 +342,11 @@
                             <input type="number" id="prodPrice" step="0.01" min="0" required placeholder="مثال: 45">
                         </div>
                         <div class="form-group">
-                            <label for="prodImg">رابط الصورة *</label>
-                            <input type="url" id="prodImg" required placeholder="https://example.com/cake.jpg">
+                            <label for="prodFile">اختيار صورة من الهاتف *</label>
+                            <input type="file" id="prodFile" accept="image/*" required>
+                            <div class="preview-box" id="previewBox">
+                                <img id="previewImg" alt="معاينة الصورة">
+                            </div>
                         </div>
                     </div>
 
@@ -348,7 +356,7 @@
                     </div>
 
                     <button type="submit" class="btn btn-dark" id="addProductBtn">
-                        <i class="fa-solid fa-check"></i> حفظ المنتج في المتجر
+                        <i class="fa-solid fa-upload"></i> رفع الصورة وحفظ المنتج
                     </button>
                 </form>
             </div>
@@ -364,13 +372,14 @@
     </div>
 
     <script type="module">
-        import { Client, Account, Databases, ID, Query, Permission, Role } from "https://cdn.jsdelivr.net/npm/appwrite@16.0.2/+esm";
+        import { Client, Account, Databases, Storage, ID, Query, Permission, Role } from "https://cdn.jsdelivr.net/npm/appwrite@16.0.2/+esm";
 
         const APPWRITE_CONFIG = {
             endpoint: "https://nyc.cloud.appwrite.io/v1",
             projectId: "6b105dc7003c085e002c",
             databaseId: "6b1074d3000c37df2523",
-            tableOrCollectionId: "6b1074eb001fd2a24117"
+            tableOrCollectionId: "6b1074eb001fd2a24117",
+            bucketId: "6b1092cb0037deed3057"
         };
 
         const client = new Client()
@@ -379,6 +388,7 @@
 
         const account = new Account(client);
         const databases = new Databases(client);
+        const storage = new Storage(client);
 
         const loginSection = document.getElementById("loginSection");
         const dashboardSection = document.getElementById("dashboardSection");
@@ -391,7 +401,20 @@
         const dashSuccess = document.getElementById("dashSuccess");
         const addProductForm = document.getElementById("addProductForm");
         const addProductBtn = document.getElementById("addProductBtn");
+        const prodFileInput = document.getElementById("prodFile");
+        const previewBox = document.getElementById("previewBox");
+        const previewImg = document.getElementById("previewImg");
         const adminProductsList = document.getElementById("adminProductsList");
+
+        prodFileInput.addEventListener("change", () => {
+            const file = prodFileInput.files[0];
+            if (!file) {
+                previewBox.style.display = "none";
+                return;
+            }
+            previewImg.src = URL.createObjectURL(file);
+            previewBox.style.display = "block";
+        });
 
         function showLoginError(message) {
             loginError.textContent = message;
@@ -452,9 +475,7 @@
         logoutBtn.addEventListener("click", async () => {
             try {
                 await account.deleteSession({ sessionId: "current" });
-            } catch {
-                // تجاهل خطأ الجلسة المنتهية
-            }
+            } catch {}
             await checkSession();
         });
 
@@ -496,18 +517,39 @@
             dashError.style.display = "none";
             dashSuccess.style.display = "none";
 
-            const payload = {
-                name: document.getElementById("prodName").value.trim(),
-                category: document.getElementById("prodCategory").value,
-                price: Number(document.getElementById("prodPrice").value),
-                img: document.getElementById("prodImg").value.trim(),
-                desc: document.getElementById("prodDesc").value.trim()
-            };
+            const file = prodFileInput.files[0];
+            if (!file) {
+                showDashError("يرجى اختيار صورة من الهاتف أولاً.");
+                return;
+            }
 
             addProductBtn.disabled = true;
-            addProductBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...`;
+            addProductBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري رفع الصورة وحفظ المنتج...`;
 
             try {
+                const uploadedFile = await storage.createFile(
+                    APPWRITE_CONFIG.bucketId,
+                    ID.unique(),
+                    file,
+                    [
+                        Permission.read(Role.any()),
+                        Permission.delete(Role.users())
+                    ]
+                );
+
+                const fileViewUrl = storage.getFileView(
+                    APPWRITE_CONFIG.bucketId,
+                    uploadedFile.$id
+                ).toString();
+
+                const payload = {
+                    name: document.getElementById("prodName").value.trim(),
+                    category: document.getElementById("prodCategory").value,
+                    price: Number(document.getElementById("prodPrice").value),
+                    img: fileViewUrl,
+                    desc: document.getElementById("prodDesc").value.trim()
+                };
+
                 await databases.createDocument(
                     APPWRITE_CONFIG.databaseId,
                     APPWRITE_CONFIG.tableOrCollectionId,
@@ -521,13 +563,14 @@
                 );
 
                 addProductForm.reset();
-                showDashSuccess("تمت إضافة المنتج بنجاح وسيظهر للزوار في المتجر.");
+                previewBox.style.display = "none";
+                showDashSuccess("تم رفع الصورة وإضافة المنتج بنجاح.");
                 await loadProducts();
             } catch (err) {
-                showDashError("تعذر إضافة المنتج: " + (err.message || "تأكدي من تطابق أسماء الأعمدة ونوع البيانات."));
+                showDashError("تعذر رفع الصورة أو حفظ المنتج: " + (err.message || ""));
             } finally {
                 addProductBtn.disabled = false;
-                addProductBtn.innerHTML = `<i class="fa-solid fa-check"></i> حفظ المنتج في المتجر`;
+                addProductBtn.innerHTML = `<i class="fa-solid fa-upload"></i> رفع الصورة وحفظ المنتج`;
             }
         });
 
