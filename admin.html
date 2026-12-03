@@ -521,9 +521,36 @@ $("loginForm").addEventListener("submit", async event => {
   }
 });
 $("logoutBtn").addEventListener("click", async () => {
-  try { await account.deleteSession("current"); } catch {}
+  const button = $("logoutBtn");
+  const originalText = button.textContent;
+  button.disabled = true;
+  button.textContent = "جارٍ تسجيل الخروج...";
+  hideNotice();
+
+  try {
+    // إنهاء جلسة المستخدم على خادم Appwrite أولاً.
+    await account.deleteSession("current");
+  } catch (error) {
+    // إذا كانت الجلسة منتهية بالفعل، نعامل المستخدم على أنه خارج الحساب.
+    const alreadyLoggedOut = Number(error?.code) === 401 || error?.type === "user_unauthorized";
+    if (!alreadyLoggedOut) {
+      button.disabled = false;
+      button.textContent = originalText;
+      notify(`تعذر تسجيل الخروج: ${error?.message || "تحقق من الاتصال ثم أعد المحاولة."}`, "error");
+      return;
+    }
+  }
+
+  currentUser = null;
+  currentProducts = [];
   $("dashboardSection").classList.add("hidden");
   $("loginSection").classList.remove("hidden");
+  $("loginPassword").value = "";
+
+  const message = $("loginError");
+  message.textContent = "تم تسجيل الخروج بنجاح.";
+  message.className = "notice notice-success";
+  message.classList.remove("hidden");
 });
 
 async function loadProducts() {
