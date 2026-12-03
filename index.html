@@ -56,6 +56,9 @@ img{max-width:100%}
 .main-nav a:after{content:"";position:absolute;bottom:2px;right:0;width:0;height:1px;background:var(--gold);transition:width .2s}
 .main-nav a:hover{color:var(--gold)}
 .main-nav a:hover:after{width:100%}
+.main-nav .admin-entry-link{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid rgba(185,148,88,.48);border-radius:999px;color:#9b773e;background:rgba(185,148,88,.07);font-weight:900}
+.main-nav .admin-entry-link:after{display:none}
+.main-nav .admin-entry-link:hover{background:var(--espresso);border-color:var(--espresso);color:#fff}
 .header-actions{display:flex;align-items:center;gap:10px}
 .icon-btn{border:1px solid var(--espresso);background:var(--espresso);color:#fff;border-radius:30px;padding:10px 17px;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:800;box-shadow:0 6px 15px rgba(40,25,16,.12);transition:.2s}
 .icon-btn:hover{background:var(--gold);border-color:var(--gold);transform:translateY(-1px)}
@@ -378,6 +381,7 @@ img{max-width:100%}
       <a href="#shop">تشكيلتنا</a>
       <a href="#story">قصتنا</a>
       <a href="#contact">تواصل معنا</a>
+      <a class="admin-entry-link" href="./admin.html"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> دخول الإدارة</a>
     </nav>
 
     <div class="header-actions">
@@ -492,7 +496,7 @@ img{max-width:100%}
         <a class="brand brand-light" href="./index.html"><span class="brand-mark"><i class="fa-solid fa-crown"></i></span><span class="brand-copy"><strong>متجر الحلويات</strong><small>SWEETS SHOP</small></span></a>
         <p>تفاصيل أنيقة، مذاق يُبهج، وتجربة طلب سهلة من اختياركم حتى تأكيد طلبكم.</p>
       </div>
-      <div class="footer-links"><h3>روابط سريعة</h3><a href="#home">الرئيسية</a><a href="#shop">تشكيلتنا</a><a href="#story">قصتنا</a></div>
+      <div class="footer-links"><h3>روابط سريعة</h3><a href="#home">الرئيسية</a><a href="#shop">تشكيلتنا</a><a href="#story">قصتنا</a><a href="./admin.html"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> دخول الإدارة</a></div>
       <div class="footer-contact"><h3>يسعدنا تواصلكم</h3><a href="https://wa.me/218920034123" data-whatsapp-link target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> +218 92 003 4123</a><span><i class="fa-solid fa-truck-fast"></i> التوصيل متوفر حسب المنطقة</span></div>
     </div>
     <div class="footer-bottom">© <span id="currentYear"></span> Sweets Shop — جميع الحقوق محفوظة</div>
